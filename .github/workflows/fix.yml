@@ -1,0 +1,28 @@
+name: Fix structure
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files
+        run: |
+          J=src/main/java/dev/standoff
+          RES=src/main/resources
+          A=$RES/assets/standoff
+          mkdir -p $J $A/lang $A/models/item $A/textures/item $RES/data/standoff/recipe
+          git mv GunItem.java ModItems.java StandoffMod.java $J/
+          git mv fabric.mod.json $RES/
+          git mv en_us.json ru_ru.json $A/lang/
+          git mv pistol.json rifle.json sniper.json $A/models/item/
+          git mv pistol.png rifle.png sniper.png magazine.png $A/textures/item/
+          git rm -f magazine.json
+          printf '{\n  "parent": "minecraft:item/generated",\n  "textures": { "layer0": "standoff:item/magazine" }\n}\n' > $A/models/item/magazine.json
+          printf '{\n  "type": "minecraft:crafting_shapeless",\n  "ingredients": [\n    { "item": "minecraft:iron_ingot" },\n    { "item": "minecraft:gunpowder" }\n  ],\n  "result": { "id": "standoff:magazine", "count": 2 }\n}\n' > $RES/data/standoff/recipe/magazine.json
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Fix project structure"
+          git push
