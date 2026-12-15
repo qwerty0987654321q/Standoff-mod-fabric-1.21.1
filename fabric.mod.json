@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "standoff",
+  "version": "${version}",
+  "name": "Standoff",
+  "description": "Оружие в стиле Standoff: пистолет, автомат, снайперка, магазины, хедшоты.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.standoff.StandoffMod"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
